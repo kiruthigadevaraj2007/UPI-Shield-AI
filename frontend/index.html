@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>🛡️ UPI Shield AI</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#scanner">QR Scanner</a>
+            <a href="#features">Features</a>
+            <a href="#history">History</a>
+        </nav>
+    </header>
+
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <h2>Secure Your UPI Payments</h2>
+
+        <p>
+            Detect Fake QR Codes, Amount Manipulation
+            and Suspicious UPI Transactions.
+        </p>
+
+        <a href="#scanner" class="btn">Start Scanning</a>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section class="section" id="dashboard">
+
+        <h2>UPI Security Dashboard</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card total">
+                <h3>Total Scans</h3>
+                <p id="totalScans">0</p>
+            </div>
+
+            <div class="dashboard-card low">
+                <h3>Low Risk</h3>
+                <p id="lowRisk">0</p>
+            </div>
+
+            <div class="dashboard-card suspicious">
+                <h3>Suspicious</h3>
+                <p id="suspicious">0</p>
+            </div>
+
+            <div class="dashboard-card high">
+                <h3>High Risk</h3>
+                <p id="highRisk">0</p>
+            </div>
+
+        </div>
+        <div class="risk-chart-box">
+
+            <h3>Risk Distribution</h3>
+
+            <div id="riskChart">
+             Loading chart...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QR SCANNER -->
+    <section class="section" id="scanner">
+
+        <h2>UPI QR Fraud Scanner</h2>
+
+        <label for="expectedAmount">
+            Enter Expected Amount (₹)
+        </label>
+
+        <input
+            type="number"
+            id="expectedAmount"
+            placeholder="Enter amount"
+            min="0.01"
+            step="0.01"
+        >
+
+        <label for="qrFile">
+            Upload UPI QR Code
+        </label>
+
+        <input
+            type="file"
+            id="qrFile"
+            accept="image/*"
+        >
+
+        <button
+            type="button"
+            class="btn"
+            id="scanBtn"
+        >
+            Scan QR Code
+        </button>
+
+        <div id="result" aria-live="polite">
+            Scan result will appear here.
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+
+        <h2>Our Security Features</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Amount Verification</h3>
+                <p>₹</p>
+                <span>Detect amount mismatch</span>
+            </div>
+
+            <div class="card">
+                <h3>QR Risk Detection</h3>
+                <p>🛡️</p>
+                <span>Identify suspicious QR codes</span>
+            </div>
+
+            <div class="card">
+                <h3>Fraud History</h3>
+                <p>📋</p>
+                <span>Compare previous suspicious QR</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+    <section class="section" id="history">
+
+        <h2>QR Scan History</h2>
+        <button type="button" class="btn" id="exportBtn">
+            <span>⬇️</span> Download Scan Report
+        </button>
+        <div class="history-controls">
+
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search UPI ID..."
+            >
+
+            <select id="statusFilter">
+                <option value="ALL">All Scans</option>
+                <option value="LOW RISK">Low Risk</option>
+                <option value="SUSPICIOUS">Suspicious</option>
+                <option value="HIGH RISK">High Risk</option>
+            </select>
+
+        </div>
+
+        <div id="historyList">
+            No QR scan records available.
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 UPI Shield AI |
+            Secure Digital Payments
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
