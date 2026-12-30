@@ -7,6 +7,37 @@ function safeText(value) {
     element.textContent = value ?? "";
     return element.innerHTML;
 }
+// VOICE ALERTS
+function speakRiskAlert(status) {
+
+    if (!("speechSynthesis" in window)) {
+        console.log("Voice alerts are not supported.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    let message = "";
+
+    if (status === "LOW RISK") {
+        message = "Low risk QR code. No major suspicious pattern detected.";
+    }
+    else if (status === "SUSPICIOUS") {
+        message = "Warning! Suspicious QR code detected. Please verify before payment.";
+    }
+    else if (status === "HIGH RISK") {
+        message = "Alert! High risk QR code detected. Do not proceed with payment.";
+    }
+
+    if (message !== "") {
+        const speech = new SpeechSynthesisUtterance(message);
+        speech.lang = "en-IN";
+        speech.rate = 0.9;
+        speech.pitch = 1;
+
+        window.speechSynthesis.speak(speech);
+    }
+}
 
 
 // DASHBOARD
@@ -376,7 +407,7 @@ if (scanBtn) {
                 </small></p>
 
             `;
-
+            speakRiskAlert(fraud.status);
             // Update dashboard and history
             await loadDashboard();
             await loadHistory();
