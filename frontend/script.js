@@ -537,12 +537,13 @@ scanBtn.addEventListener("click", async function () {
 loadDashboard();
 loadHistory();
 // DOWNLOAD SCAN HISTORY AS CSV
-
 const exportBtn = document.getElementById("exportBtn");
 
 if (exportBtn) {
 
     exportBtn.addEventListener("click", async function () {
+
+        const isTamil = getCurrentLanguage() === "ta";
 
         try {
 
@@ -550,23 +551,43 @@ if (exportBtn) {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error("Unable to download report");
+                throw new Error(
+                    isTamil
+                        ? "அறிக்கையை பதிவிறக்கம் செய்ய முடியவில்லை"
+                        : "Unable to download report"
+                );
             }
 
             if (data.length === 0) {
-                alert("No scan records available!");
+
+                alert(
+                    isTamil
+                        ? "ஸ்கேன் பதிவுகள் எதுவும் இல்லை!"
+                        : "No scan records available!"
+                );
+
                 return;
             }
 
-            let csv = "UPI ID,Amount,Risk Score,Status,Scan Date & Time\n";
+            let csv = isTamil
+                ? "UPI ஐடி,தொகை,ஆபத்து மதிப்பெண்,நிலை,ஸ்கேன் தேதி மற்றும் நேரம்\n"
+                : "UPI ID,Amount,Risk Score,Status,Scan Date & Time\n";
 
             data.forEach(record => {
 
                 const row = [
-                    record.upi_id || "Not found",
-                    record.amount ?? "Not specified",
+                    record.upi_id || (
+                        isTamil ? "கண்டறியப்படவில்லை" : "Not found"
+                    ),
+
+                    record.amount ?? (
+                        isTamil ? "குறிப்பிடப்படவில்லை" : "Not specified"
+                    ),
+
                     record.risk_score,
-                    record.status,
+
+                    translateStatus(record.status),
+
                     record.scanned_at
                 ];
 
@@ -592,7 +613,9 @@ if (exportBtn) {
             const link = document.createElement("a");
 
             link.href = url;
-            link.download = "UPI_Shield_Scan_Report.csv";
+            link.download = isTamil
+                ? "UPI_Shield_Scan_Report_Tamil.csv"
+                : "UPI_Shield_Scan_Report_English.csv";
 
             document.body.appendChild(link);
 
