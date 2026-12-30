@@ -54,28 +54,22 @@ Render| Cloud hosting
 - Suspicious: Some potentially unusual patterns are identified.
 - High Risk: Multiple or serious risk indicators are detected.
 
-📸 Project Screenshots
+ 📸 Project Screenshots
 
-Home Page
+ 1. Home Page
+![Home Page](Screenshot%202026-12-29%20094842.png)
 
-"Home Page" (screenshots/01-home-page.png)
+ 2. Security Dashboard
+![Dashboard](Screenshot%202026-12-29%20094912.png)
 
-Security Dashboard
+ 3. QR Scanner
+![QR Scanner](Screenshot%202026-12-29%20094939.png)
 
-"Dashboard" (screenshots/02-dashboard.png)
+ 4. Scan History
+![Scan History](Screenshot%202026-12-29%20095144.png)
 
-QR Scanner
-
-"QR Scanner" (screenshots/03-qr-scanner.png)
-
-Scan History
-
-"Scan History" (screenshots/04-scan-history.png)
-
-CSV Report
-
-"CSV Report" (screenshots/05-csv-report.png)
-
+ 5. CSV Report
+![CSV Report](Screenshot%202026-12-29%20095532.png)
 🚀 Live Demo
 
 [Open UPI Shield AI](https://upi-shield-ai.onrender.com)
