@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UPI Shield AI</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,185 +14,203 @@
     <header>
         <h1>🛡️ UPI Shield AI</h1>
 
+        <select id="languageSelect" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+        </select>
+
         <nav>
-            <a href="#home">Home</a>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#scanner">QR Scanner</a>
-            <a href="#features">Features</a>
-            <a href="#history">History</a>
+            <a href="#home" data-en="Home" data-ta="முகப்பு">Home</a>
+            <a href="#dashboard" data-en="Dashboard" data-ta="டாஷ்போர்டு">Dashboard</a>
+            <a href="#scanner" data-en="QR Scanner" data-ta="QR ஸ்கேனர்">QR Scanner</a>
+            <a href="#features" data-en="Features" data-ta="அம்சங்கள்">Features</a>
+            <a href="#history" data-en="History" data-ta="வரலாறு">History</a>
         </nav>
     </header>
 
-
     <!-- HOME -->
     <section class="hero" id="home">
+        <h2 data-en="Secure Your UPI Payments"
+            data-ta="உங்கள் UPI பணப்பரிவர்த்தனைகளை பாதுகாக்கவும்">
+            Secure Your UPI Payments
+        </h2>
 
-        <h2>Secure Your UPI Payments</h2>
-
-        <p>
+        <p data-en="Detect Fake QR Codes, Amount Manipulation and Suspicious UPI Transactions."
+           data-ta="போலி QR குறியீடுகள், தொகை மாற்றங்கள் மற்றும் சந்தேகத்திற்குரிய UPI பரிவர்த்தனைகளைக் கண்டறியுங்கள்.">
             Detect Fake QR Codes, Amount Manipulation
             and Suspicious UPI Transactions.
         </p>
 
-        <a href="#scanner" class="btn">Start Scanning</a>
-
+        <a href="#scanner" class="btn"
+           data-en="Start Scanning"
+           data-ta="ஸ்கேன் செய்ய தொடங்குங்கள்">Start Scanning</a>
     </section>
-
 
     <!-- DASHBOARD -->
     <section class="section" id="dashboard">
 
-        <h2>UPI Security Dashboard</h2>
+        <h2 data-en="UPI Security Dashboard"
+            data-ta="UPI பாதுகாப்பு டாஷ்போர்டு">UPI Security Dashboard</h2>
 
         <div class="dashboard-cards">
 
             <div class="dashboard-card total">
-                <h3>Total Scans</h3>
+                <h3 data-en="Total Scans" data-ta="மொத்த ஸ்கேன்கள்">Total Scans</h3>
                 <p id="totalScans">0</p>
             </div>
 
             <div class="dashboard-card low">
-                <h3>Low Risk</h3>
+                <h3 data-en="Low Risk" data-ta="குறைந்த ஆபத்து">Low Risk</h3>
                 <p id="lowRisk">0</p>
             </div>
 
             <div class="dashboard-card suspicious">
-                <h3>Suspicious</h3>
+                <h3 data-en="Suspicious" data-ta="சந்தேகத்திற்குரியது">Suspicious</h3>
                 <p id="suspicious">0</p>
             </div>
 
             <div class="dashboard-card high">
-                <h3>High Risk</h3>
+                <h3 data-en="High Risk" data-ta="அதிக ஆபத்து">High Risk</h3>
                 <p id="highRisk">0</p>
             </div>
 
         </div>
+
         <div class="risk-chart-box">
-
-            <h3>Risk Distribution</h3>
-
-            <div id="riskChart">
-             Loading chart...
-            </div>
-
+            <h3 data-en="Risk Distribution" data-ta="ஆபத்து விநியோகம்">Risk Distribution</h3>
+            <div id="riskChart">Loading chart...</div>
         </div>
 
     </section>
 
-
     <!-- QR SCANNER -->
     <section class="section" id="scanner">
 
-        <h2>UPI QR Fraud Scanner</h2>
+        <h2 data-en="UPI QR Fraud Scanner"
+            data-ta="UPI QR மோசடி கண்டறியும் கருவி">UPI QR Fraud Scanner</h2>
 
-        <label for="expectedAmount">
+        <label for="expectedAmount"
+            data-en="Enter Expected Amount (₹)"
+            data-ta="எதிர்பார்க்கும் தொகையை உள்ளிடவும் (₹)">
             Enter Expected Amount (₹)
         </label>
 
-        <input
-            type="number"
-            id="expectedAmount"
+        <input type="number" id="expectedAmount"
             placeholder="Enter amount"
-            min="0.01"
-            step="0.01"
-        >
+            data-placeholder-en="Enter amount"
+            data-placeholder-ta="தொகையை உள்ளிடவும்"
+            min="0.01" step="0.01">
 
-        <label for="qrFile">
+        <label for="qrFile"
+            data-en="Upload UPI QR Code"
+            data-ta="UPI QR குறியீட்டைப் பதிவேற்றவும்">
             Upload UPI QR Code
         </label>
 
-        <input
-            type="file"
-            id="qrFile"
-            accept="image/*"
-        >
+        <input type="file" id="qrFile" accept="image/*">
 
-        <button
-            type="button"
-            class="btn"
-            id="scanBtn"
-        >
+        <button type="button" class="btn" id="scanBtn"
+            data-en="Scan QR Code"
+            data-ta="QR குறியீட்டை ஸ்கேன் செய்யவும்">
             Scan QR Code
         </button>
 
-        <div id="result" aria-live="polite">
+        <div id="result" aria-live="polite"
+            data-en="Scan result will appear here."
+            data-ta="ஸ்கேன் முடிவு இங்கே காண்பிக்கப்படும்.">
             Scan result will appear here.
         </div>
 
     </section>
 
-
     <!-- FEATURES -->
     <section class="section" id="features">
 
-        <h2>Our Security Features</h2>
+        <h2 data-en="Our Security Features"
+            data-ta="எங்கள் பாதுகாப்பு அம்சங்கள்">Our Security Features</h2>
 
         <div class="cards">
 
             <div class="card">
-                <h3>Amount Verification</h3>
+                <h3 data-en="Amount Verification"
+                    data-ta="தொகை சரிபார்ப்பு">Amount Verification</h3>
                 <p>₹</p>
-                <span>Detect amount mismatch</span>
+                <span data-en="Detect amount mismatch"
+                    data-ta="தொகை வேறுபாட்டைக் கண்டறிதல்">Detect amount mismatch</span>
             </div>
 
             <div class="card">
-                <h3>QR Risk Detection</h3>
+                <h3 data-en="QR Risk Detection"
+                    data-ta="QR ஆபத்து கண்டறிதல்">QR Risk Detection</h3>
                 <p>🛡️</p>
-                <span>Identify suspicious QR codes</span>
+                <span data-en="Identify suspicious QR codes"
+                    data-ta="சந்தேகத்திற்குரிய QR குறியீடுகளைக் கண்டறிதல்">
+                    Identify suspicious QR codes
+                </span>
             </div>
 
             <div class="card">
-                <h3>Fraud History</h3>
+                <h3 data-en="Fraud History"
+                    data-ta="மோசடி வரலாறு">Fraud History</h3>
                 <p>📋</p>
-                <span>Compare previous suspicious QR</span>
+                <span data-en="Compare previous suspicious QR"
+                    data-ta="முந்தைய சந்தேக QR குறியீடுகளுடன் ஒப்பிடுதல்">
+                    Compare previous suspicious QR
+                </span>
             </div>
 
         </div>
 
     </section>
 
-
     <!-- HISTORY -->
     <section class="section" id="history">
 
-        <h2>QR Scan History</h2>
+        <h2 data-en="QR Scan History"
+            data-ta="QR ஸ்கேன் வரலாறு">QR Scan History</h2>
+
         <button type="button" class="btn" id="exportBtn">
-            <span>⬇️</span> Download Scan Report
+            <span>⬇️</span>
+            <span data-en="Download Scan Report"
+                data-ta="ஸ்கேன் அறிக்கையைப் பதிவிறக்கவும்">
+                Download Scan Report
+            </span>
         </button>
+
         <div class="history-controls">
 
-            <input
-                type="text"
-                id="historySearch"
+            <input type="text" id="historySearch"
                 placeholder="Search UPI ID..."
-            >
+                data-placeholder-en="Search UPI ID..."
+                data-placeholder-ta="UPI ID-ஐத் தேடவும்...">
 
             <select id="statusFilter">
-                <option value="ALL">All Scans</option>
-                <option value="LOW RISK">Low Risk</option>
-                <option value="SUSPICIOUS">Suspicious</option>
-                <option value="HIGH RISK">High Risk</option>
+                <option value="ALL" data-en="All Scans" data-ta="அனைத்து ஸ்கேன்களும்">All Scans</option>
+                <option value="LOW RISK" data-en="Low Risk" data-ta="குறைந்த ஆபத்து">Low Risk</option>
+                <option value="SUSPICIOUS" data-en="Suspicious" data-ta="சந்தேகத்திற்குரியது">Suspicious</option>
+                <option value="HIGH RISK" data-en="High Risk" data-ta="அதிக ஆபத்து">High Risk</option>
             </select>
 
         </div>
 
-        <div id="historyList">
+        <div id="historyList"
+            data-en="No QR scan records available."
+            data-ta="QR ஸ்கேன் பதிவுகள் எதுவும் இல்லை.">
             No QR scan records available.
         </div>
 
     </section>
 
-
     <!-- FOOTER -->
     <footer>
-
         <p>
             © 2026 UPI Shield AI |
-            Secure Digital Payments
+            <span data-en="Secure Digital Payments"
+                data-ta="பாதுகாப்பான டிஜிட்டல் பணப்பரிவர்த்தனைகள்">
+                Secure Digital Payments
+            </span>
         </p>
-
     </footer>
-
 
     <script src="script.js"></script>
 

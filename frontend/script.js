@@ -8,37 +8,63 @@ function safeText(value) {
     return element.innerHTML;
 }
 // VOICE ALERTS
+// BILINGUAL VOICE ALERTS
 function speakRiskAlert(status) {
 
     if (!("speechSynthesis" in window)) {
-        console.log("Voice alerts are not supported.");
+        console.log("Voice alerts not supported");
         return;
     }
 
     window.speechSynthesis.cancel();
 
-    let message = "";
+    const selectedLanguage =
+        document.getElementById("languageSelect")?.value || "en";
 
-    if (status === "LOW RISK") {
-        message = "Low risk QR code. No major suspicious pattern detected.";
-    }
-    else if (status === "SUSPICIOUS") {
-        message = "Warning! Suspicious QR code detected. Please verify before payment.";
-    }
-    else if (status === "HIGH RISK") {
-        message = "Alert! High risk QR code detected. Do not proceed with payment.";
+    let message = "";
+    let voiceLanguage = "en-IN";
+
+    if (selectedLanguage === "ta") {
+
+        voiceLanguage = "ta-IN";
+
+        if (status === "LOW RISK") {
+            message = "இந்த QR குறியீட்டில் குறைந்த ஆபத்து உள்ளது. பணம் செலுத்துவதற்கு முன் விவரங்களை சரிபார்க்கவும்.";
+        }
+        else if (status === "SUSPICIOUS") {
+            message = "எச்சரிக்கை! சந்தேகத்திற்குரிய QR குறியீடு கண்டறியப்பட்டுள்ளது. பணம் செலுத்துவதற்கு முன் சரிபார்க்கவும்.";
+        }
+        else if (status === "HIGH RISK") {
+            message = "அபாய எச்சரிக்கை! இந்த QR குறியீடு அதிக ஆபத்தானது. பணம் செலுத்த வேண்டாம்.";
+        }
+
+    } else {
+
+        voiceLanguage = "en-IN";
+
+        if (status === "LOW RISK") {
+            message = "Low risk QR code. Please verify the details before payment.";
+        }
+        else if (status === "SUSPICIOUS") {
+            message = "Warning! Suspicious QR code detected. Verify before making payment.";
+        }
+        else if (status === "HIGH RISK") {
+            message = "Alert! High risk QR code detected. Do not proceed with payment.";
+        }
+
     }
 
     if (message !== "") {
+
         const speech = new SpeechSynthesisUtterance(message);
-        speech.lang = "en-IN";
-        speech.rate = 0.9;
+
+        speech.lang = voiceLanguage;
+        speech.rate = 0.85;
         speech.pitch = 1;
 
         window.speechSynthesis.speak(speech);
     }
 }
-
 
 // DASHBOARD
 async function loadDashboard() {
@@ -508,5 +534,68 @@ if (exportBtn) {
         }
 
     });
+
+}
+// TAMIL AND ENGLISH LANGUAGE SWITCH
+
+const languageSelect = document.getElementById("languageSelect");
+
+function changeLanguage(language) {
+
+    document.documentElement.lang = language;
+
+    // Change all static website text
+    document.querySelectorAll("[data-en][data-ta]").forEach(element => {
+
+        element.textContent =
+            language === "ta"
+            ? element.dataset.ta
+            : element.dataset.en;
+
+    });
+
+    // Change input placeholders
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-ta]")
+        .forEach(element => {
+
+            element.placeholder =
+                language === "ta"
+                ? element.dataset.placeholderTa
+                : element.dataset.placeholderEn;
+
+        });
+
+    // Change dropdown options
+    document.querySelectorAll("#statusFilter option").forEach(option => {
+
+        option.textContent =
+            language === "ta"
+            ? option.dataset.ta
+            : option.dataset.en;
+
+    });
+
+    // Update scan result default message
+    const result = document.getElementById("result");
+
+    if (!result.innerHTML.trim()) {
+        result.textContent =
+            language === "ta"
+            ? "ஸ்கேன் முடிவு இங்கே காண்பிக்கப்படும்."
+            : "Scan result will appear here.";
+    }
+
+}
+
+// Language selection event
+if (languageSelect) {
+
+    languageSelect.addEventListener("change", function () {
+
+        changeLanguage(this.value);
+
+    });
+
+    changeLanguage(languageSelect.value);
 
 }
