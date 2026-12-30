@@ -7,6 +7,83 @@ function safeText(value) {
     element.textContent = value ?? "";
     return element.innerHTML;
 }
+// DYNAMIC CONTENT TRANSLATIONS
+
+function getCurrentLanguage() {
+    return document.getElementById("languageSelect")?.value || "en";
+}
+
+function translateText(english, tamil) {
+    return getCurrentLanguage() === "ta" ? tamil : english;
+}
+
+function translateStatus(status) {
+    const translations = {
+        "LOW RISK": "குறைந்த ஆபத்து",
+        "SUSPICIOUS": "சந்தேகத்திற்குரியது",
+        "HIGH RISK": "அதிக ஆபத்து"
+    };
+
+    return getCurrentLanguage() === "ta"
+        ? (translations[status] || status)
+        : status;
+}
+// DETECTION REASON TRANSLATIONS
+
+function translateReason(reason) {
+
+    if (getCurrentLanguage() !== "ta") {
+        return reason;
+    }
+
+    const translations = {
+
+        "UPI ID missing":
+            "UPI ஐடி இல்லை",
+
+        "Invalid UPI ID format":
+            "தவறான UPI ஐடி வடிவம்",
+
+        "Unusual UPI ID pattern":
+            "சந்தேகத்திற்குரிய UPI ஐடி அமைப்பு",
+
+        "Invalid QR amount":
+            "தவறான QR தொகை",
+
+        "Unusually high QR amount":
+            "வழக்கத்திற்கு மாறாக அதிக QR தொகை",
+
+        "QR amount has unusual decimal precision":
+            "QR தொகையில் வழக்கத்திற்கு மாறான தசம எண்கள் உள்ளன",
+
+        "QR amount not specified":
+            "QR தொகை குறிப்பிடப்படவில்லை",
+
+        "QR amount does not match expected amount":
+            "QR தொகை எதிர்பார்க்கப்பட்ட தொகையுடன் பொருந்தவில்லை",
+
+        "Unusual or unsupported UPI QR format":
+            "சந்தேகத்திற்குரிய அல்லது ஆதரிக்கப்படாத UPI QR வடிவம்",
+
+        "Duplicate payment parameters detected":
+            "மீண்டும் வரும் கட்டண விவரங்கள் கண்டறியப்பட்டன",
+
+        "UPI ID parameter mismatch":
+            "UPI ஐடி விவரங்கள் பொருந்தவில்லை",
+
+        "QR amount parameter mismatch":
+            "QR தொகை விவரங்கள் பொருந்தவில்லை",
+
+        "Invalid amount parameter in QR":
+            "QR-ல் தவறான தொகை விவரம் உள்ளது",
+
+        "QR found in previous scan history":
+            "இந்த QR ஏற்கனவே ஸ்கேன் வரலாற்றில் உள்ளது"
+
+    };
+
+    return translations[reason] || reason;
+}
 // VOICE ALERTS
 // BILINGUAL VOICE ALERTS
 function speakRiskAlert(status) {
@@ -91,20 +168,21 @@ async function loadDashboard() {
             data.high_risk;
 
         const total = data.total_scans || 0;
+        const isTamil = getCurrentLanguage() === "ta";
 
         const risks = [
             {
-                name: "Low Risk",
+                name: isTamil ? "குறைந்த ஆபத்து" : "Low Risk",
                 count: data.low_risk || 0,
                 className: "risk-low"
             },
             {
-                name: "Suspicious",
+                name: isTamil ? "சந்தேகத்திற்குரியது" : "Suspicious",
                 count: data.suspicious || 0,
                 className: "risk-suspicious"
             },
             {
-                name: "High Risk",
+                name: isTamil ? "அதிக ஆபத்து" : "High Risk",
                 count: data.high_risk || 0,
                 className: "risk-high"
             }
@@ -187,6 +265,8 @@ function renderHistory() {
     const statusInput =
         document.getElementById("statusFilter");
 
+    const isTamil = getCurrentLanguage() === "ta";
+
     const searchText =
         searchInput.value.trim().toLowerCase();
 
@@ -210,8 +290,9 @@ function renderHistory() {
 
     if (filteredRecords.length === 0) {
 
-        historyList.innerHTML =
-            "No matching scan records found.";
+        historyList.innerHTML = isTamil
+            ? "பொருந்தக்கூடிய ஸ்கேன் பதிவுகள் எதுவும் இல்லை."
+            : "No matching scan records found.";
 
         return;
     }
@@ -220,11 +301,11 @@ function renderHistory() {
         <table class="history-table">
             <thead>
                 <tr>
-                    <th>UPI ID</th>
-                    <th>Amount</th>
-                    <th>Risk Score</th>
-                    <th>Status</th>
-                    <th>Scan Date & Time</th>
+                    <th>${isTamil ? "UPI ஐடி" : "UPI ID"}</th>
+                    <th>${isTamil ? "தொகை" : "Amount"}</th>
+                    <th>${isTamil ? "ஆபத்து மதிப்பெண்" : "Risk Score"}</th>
+                    <th>${isTamil ? "நிலை" : "Status"}</th>
+                    <th>${isTamil ? "ஸ்கேன் தேதி மற்றும் நேரம்" : "Scan Date & Time"}</th>
                 </tr>
             </thead>
             <tbody>
@@ -232,21 +313,27 @@ function renderHistory() {
 
     filteredRecords.forEach(record => {
 
+        let statusText = record.status || "";
+
+        if (isTamil) {
+            statusText = translateStatus(record.status);
+        }
+
         table += `
             <tr>
-                <td>${safeText(record.upi_id || "Not found")}</td>
+                <td>${safeText(record.upi_id || (isTamil ? "கண்டறியப்படவில்லை" : "Not found"))}</td>
 
                 <td>
                     ${
                         record.amount !== null
                         ? "₹" + safeText(record.amount)
-                        : "Not specified"
+                        : (isTamil ? "குறிப்பிடப்படவில்லை" : "Not specified")
                     }
                 </td>
 
                 <td>${safeText(record.risk_score)}/100</td>
 
-                <td>${safeText(record.status)}</td>
+                <td>${safeText(statusText)}</td>
 
                 <td>${safeText(record.scanned_at)}</td>
             </tr>
@@ -273,187 +360,175 @@ document.getElementById("statusFilter")
 
 // QR SCANNER
 if (scanBtn) {
+scanBtn.addEventListener("click", async function () {
 
-    scanBtn.addEventListener("click", async function () {
+    const isTamil = getCurrentLanguage() === "ta";
 
-        const amountInput =
-            document.getElementById("expectedAmount");
+    const amountInput =
+        document.getElementById("expectedAmount");
 
-        const fileInput =
-            document.getElementById("qrFile");
+    const fileInput =
+        document.getElementById("qrFile");
 
-        const expectedAmount =
-            amountInput.value.trim();
+    const expectedAmount =
+        amountInput.value.trim();
 
-        const qrFile = fileInput.files[0];
+    const qrFile = fileInput.files[0];
 
-        if (!qrFile) {
+    if (!qrFile) {
 
-            result.innerHTML =
-                "<h3>Please upload a QR image.</h3>";
+        result.innerHTML = isTamil
+            ? "<h3>தயவுசெய்து QR படத்தை பதிவேற்றவும்.</h3>"
+            : "<h3>Please upload a QR image.</h3>";
 
-            return;
-        }
+        return;
+    }
 
-        if (
-            expectedAmount !== "" &&
-            (!Number.isFinite(Number(expectedAmount)) ||
-             Number(expectedAmount) <= 0)
-        ) {
+    if (
+        expectedAmount !== "" &&
+        (!Number.isFinite(Number(expectedAmount)) ||
+         Number(expectedAmount) <= 0)
+    ) {
 
-            result.innerHTML =
-                "<h3>Enter a valid expected amount.</h3>";
+        result.innerHTML = isTamil
+            ? "<h3>சரியான எதிர்பார்க்கப்படும் தொகையை உள்ளிடவும்.</h3>"
+            : "<h3>Enter a valid expected amount.</h3>";
 
-            return;
-        }
+        return;
+    }
 
-        const formData = new FormData();
+    const formData = new FormData();
 
-        formData.append("qr_image", qrFile);
+    formData.append("qr_image", qrFile);
 
-        if (expectedAmount !== "") {
+    if (expectedAmount !== "") {
+        formData.append("expected_amount", expectedAmount);
+    }
 
-            formData.append(
-                "expected_amount",
-                expectedAmount
-            );
+    result.innerHTML = isTamil
+        ? "<h3>QR குறியீடு ஸ்கேன் செய்யப்படுகிறது...</h3>"
+        : "<h3>Scanning QR Code...</h3>";
 
-        }
+    scanBtn.disabled = true;
 
-        result.innerHTML =
-            "<h3>Scanning QR Code...</h3>";
+    try {
 
-        scanBtn.disabled = true;
+        const response = await fetch("/scan", {
+            method: "POST",
+            body: formData
+        });
+
+        const responseText = await response.text();
+
+        let data;
 
         try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "Invalid server response. HTTP " + response.status
+            );
+        }
 
-            const response = await fetch("/scan", {
-                method: "POST",
-                body: formData
-            });
+        if (!response.ok) {
+            throw new Error(data.error || "Scan failed");
+        }
 
-            const responseText = await response.text();
+        const fraud = data.fraud_result;
 
-            let data;
+        if (!fraud) {
+            throw new Error("Fraud result not received.");
+        }
 
-            try {
+        let reasons = "";
 
-                data = JSON.parse(responseText);
+        if (fraud.reasons && fraud.reasons.length > 0) {
 
-            } catch {
+            reasons = fraud.reasons
+                .map(reason => `<li>${safeText(translateReason(reason))}</li>`)
+                .join("");
 
-                throw new Error(
-                    "Invalid server response. HTTP " +
-                    response.status
-                );
+        } else {
 
-            }
-
-            if (!response.ok) {
-
-                throw new Error(
-                    data.error || "Scan failed"
-                );
-
-            }
-
-            const fraud = data.fraud_result;
-
-            if (!fraud) {
-
-                throw new Error(
-                    "Fraud result not received."
-                );
-
-            }
-
-            let reasons = "";
-
-            if (
-                fraud.reasons &&
-                fraud.reasons.length > 0
-            ) {
-
-                reasons = fraud.reasons
-                    .map(reason =>
-                        `<li>${safeText(reason)}</li>`
-                    )
-                    .join("");
-
-            } else {
-
-                reasons =
-                    "<li>No suspicious patterns detected.</li>";
-
-            }
-
-            result.innerHTML = `
-
-                <h2>UPI Shield AI - Scan Result</h2>
-
-                <p>
-                    <b>UPI ID:</b>
-                    ${safeText(data.upi_id || "Not found")}
-                </p>
-
-                <p>
-                    <b>QR Amount:</b>
-                    ${
-                        data.qr_amount !== null &&
-                        data.qr_amount !== undefined
-                        ? "₹" + safeText(data.qr_amount)
-                        : "Not specified"
-                    }
-                </p>
-
-                <p>
-                    <b>Expected Amount:</b>
-                    ${
-                        data.expected_amount !== null &&
-                        data.expected_amount !== undefined
-                        ? "₹" + safeText(data.expected_amount)
-                        : "Not entered"
-                    }
-                </p>
-
-                <h3>
-                    Risk Score:
-                    ${safeText(fraud.risk_score)}/100
-                </h3>
-
-                <h2>${safeText(fraud.status)}</h2>
-
-                <h3>Detection Reasons</h3>
-
-                <ul>${reasons}</ul>
-
-                <p><small>
-                    This is a prototype risk assessment,
-                    not confirmation of actual fraud.
-                </small></p>
-
-            `;
-            speakRiskAlert(fraud.status);
-            // Update dashboard and history
-            await loadDashboard();
-            await loadHistory();
-
-        } catch (error) {
-
-            result.innerHTML = `
-                <h3>Scan Error</h3>
-                <p>${safeText(error.message)}</p>
-            `;
-
-            console.error("QR Scan Error:", error);
-
-        } finally {
-
-            scanBtn.disabled = false;
+            reasons = isTamil
+                ? "<li>சந்தேகத்திற்குரிய செயல்பாடுகள் கண்டறியப்படவில்லை.</li>"
+                : "<li>No suspicious patterns detected.</li>";
 
         }
 
-    });
+        const statusText = translateStatus(fraud.status);
+
+        result.innerHTML = `
+
+            <h2>${isTamil
+                ? "UPI Shield AI - ஸ்கேன் முடிவு"
+                : "UPI Shield AI - Scan Result"}</h2>
+
+            <p>
+                <b>${isTamil ? "UPI ஐடி:" : "UPI ID:"}</b>
+                ${safeText(data.upi_id || (isTamil ? "கண்டறியப்படவில்லை" : "Not found"))}
+            </p>
+
+            <p>
+                <b>${isTamil ? "QR தொகை:" : "QR Amount:"}</b>
+                ${
+                    data.qr_amount !== null &&
+                    data.qr_amount !== undefined
+                    ? "₹" + safeText(data.qr_amount)
+                    : (isTamil ? "குறிப்பிடப்படவில்லை" : "Not specified")
+                }
+            </p>
+
+            <p>
+                <b>${isTamil ? "எதிர்பார்க்கப்படும் தொகை:" : "Expected Amount:"}</b>
+                ${
+                    data.expected_amount !== null &&
+                    data.expected_amount !== undefined
+                    ? "₹" + safeText(data.expected_amount)
+                    : (isTamil ? "உள்ளிடப்படவில்லை" : "Not entered")
+                }
+            </p>
+
+            <h3>
+                ${isTamil ? "ஆபத்து மதிப்பெண்:" : "Risk Score:"}
+                ${safeText(fraud.risk_score)}/100
+            </h3>
+
+            <h2>${safeText(statusText)}</h2>
+
+            <h3>${isTamil ? "கண்டறியப்பட்ட காரணங்கள்" : "Detection Reasons"}</h3>
+
+            <ul>${reasons}</ul>
+
+            <p><small>
+                ${isTamil
+                    ? "இது ஒரு மாதிரி ஆபத்து மதிப்பீடு மட்டுமே. உண்மையான மோசடி என்பதை உறுதிப்படுத்தாது."
+                    : "This is a prototype risk assessment, not confirmation of actual fraud."}
+            </small></p>
+
+        `;
+
+        speakRiskAlert(fraud.status);
+
+        await loadDashboard();
+        await loadHistory();
+
+    } catch (error) {
+
+        result.innerHTML = `
+            <h3>${isTamil ? "ஸ்கேன் பிழை" : "Scan Error"}</h3>
+            <p>${safeText(error.message)}</p>
+        `;
+
+        console.error("QR Scan Error:", error);
+
+    } finally {
+
+        scanBtn.disabled = false;
+
+    }
+
+});
 
 }
 
