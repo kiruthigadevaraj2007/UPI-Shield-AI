@@ -108,6 +108,46 @@
         </label>
 
         <input type="file" id="qrFile" accept="image/*">
+        <!-- LIVE CAMERA QR SCANNER -->
+
+        <div class="live-scanner">
+
+            <h3 data-en="Live Camera Scanner"
+                data-ta="நேரடி கேமரா ஸ்கேனர்">
+                Live Camera Scanner
+            </h3>
+
+            <p data-en="Scan a UPI QR code directly using your camera."
+            data-ta="கேமராவைப் பயன்படுத்தி நேரடியாக UPI QR குறியீட்டை ஸ்கேன் செய்யுங்கள்.">
+                Scan a UPI QR code directly using your camera.
+            </p>
+
+            <video id="cameraPreview" autoplay playsinline></video>
+
+            <canvas id="cameraCanvas" hidden></canvas>
+
+            <div class="camera-buttons">
+
+                <button type="button" class="btn" id="startCameraBtn"
+                    data-en="Start Camera"
+                    data-ta="கேமராவைத் தொடங்கு">
+                    Start Camera
+                </button>
+
+                <button type="button" class="btn" id="stopCameraBtn"
+                    disabled
+                    data-en="Stop Camera"
+                    data-ta="கேமராவை நிறுத்து">
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <p id="cameraStatus" aria-live="polite">
+                Camera is not started.
+            </p>
+
+        </div>
 
         <button type="button" class="btn" id="scanBtn"
             data-en="Scan QR Code"
@@ -213,6 +253,6 @@
     </footer>
 
     <script src="script.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 </body>
 </html>

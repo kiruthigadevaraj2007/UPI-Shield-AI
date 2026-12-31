@@ -697,3 +697,222 @@ if (languageSelect) {
     changeLanguage(languageSelect.value);
 
 }
+// =====================================
+// LIVE CAMERA QR SCANNER
+// =====================================
+
+const cameraPreview = document.getElementById("cameraPreview");
+const cameraCanvas = document.getElementById("cameraCanvas");
+const startCameraBtn = document.getElementById("startCameraBtn");
+const stopCameraBtn = document.getElementById("stopCameraBtn");
+const cameraStatus = document.getElementById("cameraStatus");
+
+let cameraStream = null;
+let cameraInterval = null;
+let cameraBusy = false;
+
+async function startLiveCamera() {
+
+    if (typeof jsQR === "undefined") {
+        cameraStatus.textContent =
+            "QR scanner library could not load. Check internet connection.";
+        return;
+    }
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: { ideal: "environment" }
+            },
+            audio: false
+        });
+
+        cameraPreview.srcObject = cameraStream;
+        await cameraPreview.play();
+
+        startCameraBtn.disabled = true;
+        stopCameraBtn.disabled = false;
+
+        cameraStatus.textContent =
+            "Camera started. Show a UPI QR code.";
+
+        cameraInterval = setInterval(() => {
+
+            if (
+                cameraBusy ||
+                !cameraPreview.videoWidth ||
+                cameraPreview.readyState < 2
+            ) {
+                return;
+            }
+
+            cameraCanvas.width = cameraPreview.videoWidth;
+            cameraCanvas.height = cameraPreview.videoHeight;
+
+            const context = cameraCanvas.getContext("2d");
+
+            context.drawImage(
+                cameraPreview,
+                0,
+                0,
+                cameraCanvas.width,
+                cameraCanvas.height
+            );
+
+            const imageData = context.getImageData(
+                0,
+                0,
+                cameraCanvas.width,
+                cameraCanvas.height
+            );
+
+            const code = jsQR(
+                imageData.data,
+                imageData.width,
+                imageData.height
+            );
+
+            if (code && code.data) {
+                cameraBusy = true;
+                processLiveQR();
+            }
+
+        }, 500);
+
+    } catch (error) {
+
+        console.error("Camera error:", error);
+
+        cameraStatus.textContent =
+            "Unable to access camera. Allow camera permission and try again.";
+    }
+}
+
+
+async function processLiveQR() {
+
+    cameraStatus.textContent = "QR detected. Checking for fraud...";
+
+    cameraCanvas.width = cameraPreview.videoWidth;
+    cameraCanvas.height = cameraPreview.videoHeight;
+
+    const context = cameraCanvas.getContext("2d");
+
+    context.drawImage(
+        cameraPreview,
+        0,
+        0,
+        cameraCanvas.width,
+        cameraCanvas.height
+    );
+
+    cameraCanvas.toBlob(async (blob) => {
+
+        if (!blob) {
+            cameraStatus.textContent = "Unable to capture QR image.";
+            cameraBusy = false;
+            return;
+        }
+
+        const formData = new FormData();
+
+        const qrFile = new File(
+            [blob],
+            "live-camera-qr.jpg",
+            { type: "image/jpeg" }
+        );
+
+        formData.append("qr_image", qrFile);
+
+        const expectedAmount =
+            document.getElementById("expectedAmount").value.trim();
+
+        if (expectedAmount) {
+            formData.append("expected_amount", expectedAmount);
+        }
+
+        try {
+
+            const response = await fetch("/scan", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            const resultBox = document.getElementById("result");
+
+            if (!response.ok) {
+                resultBox.textContent =
+                    data.error || "QR scanning failed.";
+                    console.log("LIVE QR ERROR:", data);
+
+                cameraStatus.textContent = "Scan failed.";
+                return;
+            }
+
+            const fraud = data.fraud_result;
+
+            resultBox.innerHTML = `
+                <h3>Live Camera Scan Result</h3>
+                <p><strong>QR Amount:</strong> ₹${safeText(data.qr_amount ?? "Not available")}</p>
+                <p><strong>Expected Amount:</strong> ₹${safeText(data.expected_amount ?? "Not entered")}</p>
+                <p><strong>Risk Score:</strong> ${safeText(fraud.risk_score)}</p>
+                <p><strong>Status:</strong> ${safeText(fraud.status)}</p>
+                <p><strong>Reason:</strong> ${safeText(
+                    Array.isArray(fraud.reasons)
+                        ? fraud.reasons.join(", ")
+                        : fraud.reason || "No additional reason"
+                )}</p>
+            `;
+
+            cameraStatus.textContent = "QR scan completed successfully.";
+
+            if (typeof speakRiskAlert === "function") {
+                speakRiskAlert(fraud.status);
+            }
+
+            if (typeof loadDashboard === "function") {
+                await loadDashboard();
+            }
+
+            if (typeof loadHistory === "function") {
+                await loadHistory();
+            }
+
+        } catch (error) {
+            console.error("Live scan error:", error);
+            cameraStatus.textContent =
+                "Something went wrong while checking the QR.";
+        } finally {
+            stopLiveCamera();
+            cameraBusy = false;
+        }
+
+    }, "image/png");
+}
+
+
+function stopLiveCamera() {
+
+    if (cameraInterval) {
+        clearInterval(cameraInterval);
+        cameraInterval = null;
+    }
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    if (cameraPreview) {
+        cameraPreview.srcObject = null;
+    }
+
+    startCameraBtn.disabled = false;
+    stopCameraBtn.disabled = true;
+}
+
+
+startCameraBtn.addEventListener("click", startLiveCamera);
+stopCameraBtn.addEventListener("click", stopLiveCamera);

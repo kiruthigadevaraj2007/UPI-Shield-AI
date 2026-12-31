@@ -481,3 +481,73 @@ nav a:hover {
     padding: 30px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
+/* =================================
+   LIVE CAMERA QR SCANNER
+================================= */
+
+.live-scanner {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8faff;
+    border: 1px solid #d8e2f3;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.live-scanner h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.live-scanner p {
+    color: #52627d;
+    margin: 12px 0;
+}
+
+#cameraPreview {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    min-height: 220px;
+    max-height: 350px;
+    object-fit: cover;
+    background: #101d3a;
+    border-radius: 12px;
+    margin: 18px auto;
+}
+
+.camera-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.camera-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#cameraStatus {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .live-scanner {
+        padding: 15px;
+    }
+
+    #cameraPreview {
+        min-height: 180px;
+    }
+
+    .camera-buttons {
+        flex-direction: column;
+    }
+
+    .camera-buttons button {
+        width: 100%;
+    }
+}
