@@ -166,6 +166,17 @@ async function loadDashboard() {
 
         document.getElementById("highRisk").textContent =
             data.high_risk;
+        document.getElementById("totalMessageScans").textContent =
+            data.total_message_scans;
+
+        document.getElementById("messageLowRisk").textContent =
+            data.message_low_risk;
+
+        document.getElementById("messageSuspicious").textContent =
+            data.message_suspicious;
+
+        document.getElementById("messageHighRisk").textContent =
+            data.message_high_risk;    
 
         const total = data.total_scans || 0;
         const isTamil = getCurrentLanguage() === "ta";
@@ -682,7 +693,13 @@ function changeLanguage(language) {
             ? "ஸ்கேன் முடிவு இங்கே காண்பிக்கப்படும்."
             : "Scan result will appear here.";
     }
+// Update Message Scanner result language
+if (typeof window.latestMessageAnalysis !== "undefined" &&
+    window.latestMessageAnalysis) {
 
+    displayMessageAnalysis(window.latestMessageAnalysis, language);
+
+}
 }
 
 // Language selection event
@@ -849,6 +866,7 @@ async function processLiveQR() {
 
                 cameraStatus.textContent = "Scan failed.";
                 return;
+                
             }
 
             const fraud = data.fraud_result;
@@ -916,3 +934,254 @@ function stopLiveCamera() {
 
 startCameraBtn.addEventListener("click", startLiveCamera);
 stopCameraBtn.addEventListener("click", stopLiveCamera);
+// =====================================
+// MESSAGE SCAM DETECTION
+// =====================================
+
+window.latestMessageAnalysis = null;
+
+// Existing JavaScript code starts here...
+
+// =====================================
+// LANGUAGE SWITCHING
+// =====================================
+
+function changeLanguage(language) {
+
+    document.documentElement.lang = language;
+
+    // Change all static website text
+    document.querySelectorAll("[data-en][data-ta]").forEach(element => {
+        element.textContent =
+            language === "ta"
+            ? element.dataset.ta
+            : element.dataset.en;
+    });
+
+    // Change input placeholders
+    document.querySelectorAll(
+        "[data-placeholder-en][data-placeholder-ta]"
+    ).forEach(element => {
+        element.placeholder =
+            language === "ta"
+            ? element.dataset.placeholderTa
+            : element.dataset.placeholderEn;
+    });
+
+    // Change dropdown options
+    document.querySelectorAll("#statusFilter option").forEach(option => {
+        option.textContent =
+            language === "ta"
+            ? option.dataset.ta
+            : option.dataset.en;
+    });
+
+    // QR result default message
+    const result = document.getElementById("result");
+
+    if (result && !result.innerHTML.trim()) {
+        result.textContent =
+            language === "ta"
+            ? "ஸ்கேன் முடிவு இங்கே காண்பிக்கப்படும்."
+            : "Scan result will appear here.";
+    }
+
+    // Update previous message analysis
+    if (window.latestMessageAnalysis) {
+        displayMessageAnalysis(window.latestMessageAnalysis, language);
+    }
+
+    // Update message button
+    const messageScanBtn =
+        document.getElementById("messageScanBtn");
+
+    if (messageScanBtn && !messageScanBtn.disabled) {
+        messageScanBtn.textContent =
+            language === "ta"
+            ? "செய்தியை ஆய்வு செய்யவும்"
+            : "Analyse Message";
+    }
+}
+
+// =====================================
+// DISPLAY MESSAGE ANALYSIS
+// =====================================
+
+function displayMessageAnalysis(analysis, language = "en") {
+
+    const messageResult =
+        document.getElementById("messageResult");
+
+    const tamil = language === "ta";
+
+    const translations = {
+
+        title: tamil ? "செய்தி ஆய்வு முடிவு" : "Message Analysis Result",
+
+        risk: tamil ? "ஆபத்து மதிப்பெண்" : "Risk Score",
+
+        indicators: tamil ? "கண்டறியப்பட்ட அறிகுறிகள்" : "Detected Indicators",
+
+        advice: tamil ? "பாதுகாப்பு ஆலோசனை" : "Safety Advice",
+
+        status: {
+            "HIGH RISK": tamil ? "அதிக ஆபத்து" : "HIGH RISK",
+            "SUSPICIOUS": tamil ? "சந்தேகத்திற்குரியது" : "SUSPICIOUS",
+            "LOW RISK": tamil ? "குறைந்த ஆபத்து" : "LOW RISK"
+        },
+
+        reasons: {
+            "Urgent or threatening language detected":
+                "அவசரமான அல்லது மிரட்டும் வார்த்தைகள் கண்டறியப்பட்டன",
+
+            "Sensitive information request detected":
+                "ரகசிய தகவல்களைக் கேட்கும் கோரிக்கை கண்டறியப்பட்டது",
+
+            "Unexpected reward or cashback offer detected":
+                "எதிர்பாராத பரிசு அல்லது கேஷ்பேக் சலுகை கண்டறியப்பட்டது",
+
+            "Message contains a link that needs verification":
+                "சரிபார்க்க வேண்டிய இணைய இணைப்பு உள்ளது",
+
+            "Unusual website domain detected":
+                "சந்தேகத்திற்குரிய இணையதள முகவரி கண்டறியப்பட்டது",
+
+            "No known suspicious message indicators detected":
+                "அறியப்பட்ட சந்தேகத்திற்குரிய அறிகுறிகள் எதுவும் இல்லை"
+        },
+
+        advice: {
+            "HIGH RISK":
+                "இணைப்புகளைத் திறக்க வேண்டாம். OTP, UPI PIN அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம். அதிகாரப்பூர்வ வங்கி செயலியில் சரிபார்க்கவும்.",
+
+            "SUSPICIOUS":
+                "கவனமாக இருங்கள். செயல்படுவதற்கு முன் அனுப்புநரையும் செய்தியையும் சரிபார்க்கவும்.",
+
+            "LOW RISK":
+                "அறியப்பட்ட மோசடி அறிகுறிகள் எதுவும் கண்டறியப்படவில்லை. இருப்பினும் எதிர்பாராத பணக் கோரிக்கைகளைச் சரிபார்க்கவும்."
+        }
+    };
+
+    const safeText = value => {
+        const element = document.createElement("div");
+        element.textContent = String(value);
+        return element.innerHTML;
+    };
+
+    const reasons = analysis.reasons.map(reason => {
+        return `<li>${safeText(
+            tamil ? (translations.reasons[reason] || reason) : reason
+        )}</li>`;
+    }).join("");
+
+    const status =
+        translations.status[analysis.status] || analysis.status;
+
+    const advice = tamil
+        ? translations.advice[analysis.status]
+        : analysis.advice;
+
+    messageResult.innerHTML = `
+        <h3>${translations.title}</h3>
+
+        <h2>${safeText(status)}</h2>
+
+        <p>
+            <strong>${translations.risk}:</strong>
+            ${safeText(analysis.risk_score)} / 100
+        </p>
+
+        <h4>${translations.indicators}</h4>
+
+        <ul>${reasons}</ul>
+
+        <h4>${translations.advice}</h4>
+
+        <p>${safeText(advice)}</p>
+    `;
+}
+
+// =====================================
+// MESSAGE SCAN BUTTON
+// =====================================
+
+const messageInput =
+    document.getElementById("messageInput");
+
+const messageScanBtn =
+    document.getElementById("messageScanBtn");
+
+const messageResult =
+    document.getElementById("messageResult");
+
+if (messageScanBtn) {
+
+    messageScanBtn.addEventListener("click", async function () {
+
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            messageResult.textContent =
+                document.documentElement.lang === "ta"
+                ? "தயவுசெய்து ஒரு செய்தியை உள்ளிடவும்."
+                : "Please enter a message to analyse.";
+
+            return;
+        }
+
+        messageScanBtn.disabled = true;
+        messageScanBtn.textContent = "Analysing...";
+
+        messageResult.textContent =
+            "Analysing your message...";
+
+        try {
+
+            const response = await fetch("/scan-message", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Analysis failed"
+                );
+            }
+
+            window.latestMessageAnalysis = data.analysis;
+
+            const language =
+                document.documentElement.lang || "en";
+
+            displayMessageAnalysis(
+                window.latestMessageAnalysis,
+                language
+            );
+
+        } catch (error) {
+
+            messageResult.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            messageScanBtn.disabled = false;
+
+            messageScanBtn.textContent =
+                document.documentElement.lang === "ta"
+                ? "செய்தியை ஆய்வு செய்யவும்"
+                : "Analyse Message";
+        }
+
+    });
+
+}

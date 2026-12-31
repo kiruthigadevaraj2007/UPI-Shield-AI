@@ -22,6 +22,7 @@ def create_table():
     try:
         cursor = conn.cursor()
 
+        # QR suspicious history
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS suspicious_qr (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,6 +35,7 @@ def create_table():
             )
         """)
 
+        # QR scan history
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS scan_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,6 +43,18 @@ def create_table():
                 amount REAL,
                 risk_score INTEGER,
                 status TEXT,
+                scanned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # Message scan history
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS message_scan_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                message TEXT,
+                risk_score INTEGER,
+                status TEXT,
+                reasons TEXT,
                 scanned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
@@ -54,4 +68,3 @@ def create_table():
 if __name__ == "__main__":
     create_table()
     print("Database tables created successfully!")
-    

@@ -551,3 +551,145 @@ nav a:hover {
         width: 100%;
     }
 }
+/* =====================================
+   MESSAGE SCAM SCANNER
+===================================== */
+
+#messageScanner {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 30px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#messageScanner h2 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+#messageScanner p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+#messageInput {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 15px;
+    margin: 12px 0 18px;
+}
+
+#messageInput:focus {
+    outline: 2px solid #64748b;
+}
+
+#messageScanBtn {
+    margin-bottom: 20px;
+}
+
+#messageScanBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#messageResult {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #172554;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#messageResult h3,
+#messageResult h4 {
+    margin-bottom: 10px;
+}
+
+#messageResult ul {
+    padding-left: 22px;
+    margin-bottom: 15px;
+}
+
+#messageResult li {
+    margin-bottom: 6px;
+}
+/* =====================================
+   MESSAGE SCAM SCANNER
+===================================== */
+
+#messageScanner {
+    background: #ffffff;
+    padding: 35px;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#messageScanner h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+#messageScanner p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#messageScanner textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+#messageScanner textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+#messageScanner #messageScanBtn {
+    margin-top: 18px;
+}
+
+#messageResult {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#messageResult h3 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+#messageResult h2 {
+    margin-bottom: 15px;
+}
+
+#messageResult ul {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+#messageResult li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    #messageScanner {
+        padding: 20px;
+    }
+}

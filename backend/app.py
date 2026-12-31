@@ -17,6 +17,7 @@ sys.path.insert(0, BACKEND_DIR)
 from qr_detector import detect_qr
 from fraud_checker import check_fraud
 from database import connect_db, create_table
+from message_checker import check_message
 
 FRONTEND_DIR = os.path.join(PROJECT_DIR, "frontend")
 
@@ -153,8 +154,65 @@ def scan_qr():
     finally:
         if image_path and os.path.exists(image_path):
             os.remove(image_path)
+# =====================================
+# MESSAGE SCAM DETECTION API
+# =====================================
 
+@app.route("/scan-message", methods=["POST"])
+def scan_message():
 
+    conn = None
+
+    try:
+        data = request.get_json(silent=True) or {}
+
+        message = data.get("message", "")
+
+        if not isinstance(message, str) or not message.strip():
+            return jsonify({
+                "error": "Please enter a message to analyse"
+            }), 400
+
+        if len(message) > 10000:
+            return jsonify({
+                "error": "Message is too long. Maximum 10000 characters allowed."
+            }), 400
+
+        result = check_message(message.strip())
+
+        conn = connect_db()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO message_scan_history
+            (message, risk_score, status, reasons)
+            VALUES (?, ?, ?, ?)
+        """, (
+            message.strip(),
+            result["risk_score"],
+            result["status"],
+            ", ".join(result["reasons"])
+        ))
+
+        conn.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "Message analysed successfully",
+            "analysis": result
+        })
+
+    except Exception:
+        print("MESSAGE SCAN ERROR:")
+        traceback.print_exc()
+
+        return jsonify({
+            "error": "Unable to analyse the message"
+        }), 500
+
+    finally:
+        if conn:
+            conn.close()
 # HISTORY API
 @app.route("/history", methods=["GET"])
 def get_history():
@@ -203,6 +261,7 @@ def dashboard():
     try:
         cursor = conn.cursor()
 
+        # QR scan statistics
         cursor.execute("""
             SELECT
                 COUNT(*),
@@ -212,13 +271,34 @@ def dashboard():
             FROM scan_history
         """)
 
-        result = cursor.fetchone()
+        qr_result = cursor.fetchone()
+
+        # Message scan statistics
+        cursor.execute("""
+            SELECT
+                COUNT(*),
+                SUM(CASE WHEN status = 'LOW RISK' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN status = 'SUSPICIOUS' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN status = 'HIGH RISK' THEN 1 ELSE 0 END)
+            FROM message_scan_history
+        """)
+
+        message_result = cursor.fetchone()
 
         return jsonify({
-            "total_scans": result[0] or 0,
-            "low_risk": result[1] or 0,
-            "suspicious": result[2] or 0,
-            "high_risk": result[3] or 0
+
+            # QR statistics
+            "total_scans": qr_result[0] or 0,
+            "low_risk": qr_result[1] or 0,
+            "suspicious": qr_result[2] or 0,
+            "high_risk": qr_result[3] or 0,
+
+            # Message statistics
+            "total_message_scans": message_result[0] or 0,
+            "message_low_risk": message_result[1] or 0,
+            "message_suspicious": message_result[2] or 0,
+            "message_high_risk": message_result[3] or 0
+
         })
 
     except Exception as error:
@@ -227,7 +307,6 @@ def dashboard():
 
     finally:
         conn.close()
-
 
 # CHECK REGISTERED ROUTES
 print("\n========== REGISTERED ROUTES ==========")

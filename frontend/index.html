@@ -45,12 +45,59 @@
            data-en="Start Scanning"
            data-ta="ஸ்கேன் செய்ய தொடங்குங்கள்">Start Scanning</a>
     </section>
+    <!-- MESSAGE SCAM SCANNER -->
+    <section class="section" id="messageScanner">
 
-    <!-- DASHBOARD -->
+        <h2 data-en="AI Message Scam Detection"
+            data-ta="AI செய்தி மோசடி கண்டறிதல்">
+            AI Message Scam Detection
+        </h2>
+
+        <p data-en="Paste a suspicious SMS or WhatsApp message to analyse it."
+        data-ta="சந்தேகத்திற்குரிய SMS அல்லது WhatsApp செய்தியை ஆய்வு செய்ய இங்கே ஒட்டவும்.">
+            Paste a suspicious SMS or WhatsApp message to analyse it.
+        </p>
+
+        <label for="messageInput"
+            data-en="Enter Your Message"
+            data-ta="உங்கள் செய்தியை உள்ளிடவும்">
+            Enter Your Message
+        </label>
+
+        <textarea
+            id="messageInput"
+            rows="5"
+            maxlength="10000"
+            placeholder="Paste your SMS or WhatsApp message here..."
+            data-placeholder-en="Paste your SMS or WhatsApp message here..."
+            data-placeholder-ta="உங்கள் SMS அல்லது WhatsApp செய்தியை இங்கே ஒட்டவும்...">
+        </textarea>
+
+        <button type="button" class="btn" id="messageScanBtn"
+            data-en="Analyse Message"
+            data-ta="செய்தியை ஆய்வு செய்யவும்">
+            Analyse Message
+        </button>
+
+        <div id="messageResult" aria-live="polite">
+            Message analysis result will appear here.
+        </div>
+
+    </section>
+
+   <!-- DASHBOARD -->
     <section class="section" id="dashboard">
 
         <h2 data-en="UPI Security Dashboard"
-            data-ta="UPI பாதுகாப்பு டாஷ்போர்டு">UPI Security Dashboard</h2>
+            data-ta="UPI பாதுகாப்பு டாஷ்போர்டு">
+            UPI Security Dashboard
+        </h2>
+
+        <!-- QR DASHBOARD -->
+        <h3 data-en="QR Scan Statistics"
+            data-ta="QR ஸ்கேன் புள்ளிவிவரங்கள்">
+            QR Scan Statistics
+        </h3>
 
         <div class="dashboard-cards">
 
@@ -76,9 +123,46 @@
 
         </div>
 
+        <!-- MESSAGE DASHBOARD -->
+        <h3 data-en="Message Scan Statistics"
+            data-ta="செய்தி ஸ்கேன் புள்ளிவிவரங்கள்">
+            Message Scan Statistics
+        </h3>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card total">
+                <h3 data-en="Total Messages" data-ta="மொத்த செய்திகள்">Total Messages</h3>
+                <p id="totalMessageScans">0</p>
+            </div>
+
+            <div class="dashboard-card low">
+                <h3 data-en="Low Risk Messages" data-ta="குறைந்த ஆபத்து செய்திகள்">Low Risk Messages</h3>
+                <p id="messageLowRisk">0</p>
+            </div>
+
+            <div class="dashboard-card suspicious">
+                <h3 data-en="Suspicious Messages" data-ta="சந்தேக செய்திகள்">Suspicious Messages</h3>
+                <p id="messageSuspicious">0</p>
+            </div>
+
+            <div class="dashboard-card high">
+                <h3 data-en="High Risk Messages" data-ta="அதிக ஆபத்து செய்திகள்">High Risk Messages</h3>
+                <p id="messageHighRisk">0</p>
+            </div>
+
+        </div>
+
+        <!-- QR RISK CHART -->
         <div class="risk-chart-box">
-            <h3 data-en="Risk Distribution" data-ta="ஆபத்து விநியோகம்">Risk Distribution</h3>
+
+            <h3 data-en="Risk Distribution"
+                data-ta="ஆபத்து விநியோகம்">
+                Risk Distribution
+            </h3>
+
             <div id="riskChart">Loading chart...</div>
+
         </div>
 
     </section>
