@@ -2,7 +2,7 @@
 
 📌 Project Overview
 
-UPI Shield AI is a web-based application designed to analyze UPI QR codes and identify potential payment risks.
+UPI Shield AI is a web-based application designed to analyze UPI QR codes and identify potential payment risks.        
 
 The system scans uploaded QR code images, extracts UPI payment details, checks suspicious patterns, and classifies the risk level to help users make safer payment decisions.
 
