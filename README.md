@@ -47,6 +47,51 @@ pyzbar| QR code decoding
 Docker| Deployment configuration
 Render| Cloud hosting
 
+📂 Project Folder Structure
+
+UPI-Shield-AI/
+│
+├── backend/
+│   ├── app.py
+│   ├── database.py
+│   ├── fraud_checker.py
+│   ├── message_checker.py
+│   └── qr_detector.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── database/
+│   └── fraud_history.db
+│
+├── screenshots/
+│   ├── 01-home-page.png
+│   ├── 02-message-scanner.png
+│   ├── 03-dashboard.png
+│   ├── 04-qr-scanner.png
+│   ├── 05-qr-history.png
+│   ├── 06-scan-pdf.png
+│   └── 07-emergency-helpline.png
+│
+├── Dockerfile
+├── render.yaml
+├── requirements.txt
+├── .gitignore
+└── README.md
+
+Folder Description
+
+- backend/ – Contains Python backend and fraud detection modules.
+- frontend/ – Contains HTML, CSS and JavaScript files.
+- database/ – Stores QR and message scan history.
+- screenshots/ – Contains application screenshots.
+- Dockerfile – Application container configuration.
+- render.yaml – Render deployment configuration.
+- requirements.txt – Python dependencies.
+- README.md – Project documentation.
+
 ⚙️ Working Process
 
 1. Upload a UPI QR code image or scan using the camera.
