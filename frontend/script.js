@@ -794,7 +794,7 @@ async function startLiveCamera() {
                 processLiveQR();
             }
 
-        }, 500);
+        }, 250);
 
     } catch (error) {
 
@@ -810,8 +810,10 @@ async function processLiveQR() {
 
     cameraStatus.textContent = "QR detected. Checking for fraud...";
 
-    cameraCanvas.width = cameraPreview.videoWidth;
-    cameraCanvas.height = cameraPreview.videoHeight;
+    const scale = Math.min(1, 640 / cameraPreview.videoWidth);
+
+    cameraCanvas.width = Math.floor(cameraPreview.videoWidth * scale);
+    cameraCanvas.height = Math.floor(cameraPreview.videoHeight * scale);
 
     const context = cameraCanvas.getContext("2d");
 
