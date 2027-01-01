@@ -110,10 +110,6 @@ pip install -r requirements.txt
 
 python backend/app.py
 
-5. Open your browser:
-
-http://127.0.0.1:5000/
-
 ⚠️ Disclaimer
 
 UPI Shield AI is an educational prototype. Its risk classification is based on predefined checks and does not guarantee that a QR code is safe or fraudulent. It does not verify bank account ownership, merchant identity, or payment success. Always verify payment details through your trusted UPI application before making a transaction.
