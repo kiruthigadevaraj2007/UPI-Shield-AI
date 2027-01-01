@@ -72,6 +72,16 @@
             data-placeholder-en="Paste your SMS or WhatsApp message here..."
             data-placeholder-ta="உங்கள் SMS அல்லது WhatsApp செய்தியை இங்கே ஒட்டவும்...">
         </textarea>
+        <select id="voiceLanguage">
+        <option value="en-IN">English Voice</option>
+        <option value="ta-IN">Tamil Voice</option>
+        </select>
+
+        <button type="button" id="voiceInputBtn" class="voice-input-btn">
+        🎤 Speak Message
+        </button>
+
+        <p id="voiceStatus"></p>
 
         <button type="button" class="btn" id="messageScanBtn"
             data-en="Analyse Message"
