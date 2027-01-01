@@ -759,3 +759,61 @@ nav a:hover {
     background: #b91c1c;
     transform: translateY(-2px);
 }
+/* EMERGENCY FRAUD ASSISTANCE */
+
+#emergencyAssistance {
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.emergency-card {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    color: #172554;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.emergency-card h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #b91c1c;
+}
+
+.emergency-card p,
+.emergency-card li {
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.emergency-card ul {
+    padding-left: 25px;
+}
+
+.emergency-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    padding: 11px 22px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.emergency-btn:hover {
+    background: #991b1b;
+}
+
+@media (max-width: 600px) {
+    .emergency-card {
+        padding: 20px;
+    }
+
+    #emergencyAssistance {
+        padding: 35px 5%;
+    }
+}
