@@ -693,3 +693,69 @@ nav a:hover {
         padding: 20px;
     }
 }
+/* VOICE INPUT BUTTON */
+
+.voice-input-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.voice-input-btn:hover {
+    background: #1d4ed8;
+}
+
+.voice-input-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+#voiceLanguage {
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 12px;
+    border: 1px solid #ccc;
+}
+
+#voiceStatus {
+    margin-top: 8px;
+    font-size: 14px;
+}
+/* VOICE ASSISTANT RESULT BUTTONS */
+
+#readResultBtn,
+#stopVoiceBtn {
+    padding: 11px 20px;
+    margin: 10px 8px 5px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#readResultBtn {
+    background: #2563eb;
+    color: white;
+}
+
+#readResultBtn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#stopVoiceBtn {
+    background: #dc2626;
+    color: white;
+}
+
+#stopVoiceBtn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}

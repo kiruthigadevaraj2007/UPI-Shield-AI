@@ -1017,12 +1017,12 @@ function displayMessageAnalysis(analysis, language = "en") {
     const translations = {
 
         title: tamil ? "செய்தி ஆய்வு முடிவு" : "Message Analysis Result",
-
         risk: tamil ? "ஆபத்து மதிப்பெண்" : "Risk Score",
-
         indicators: tamil ? "கண்டறியப்பட்ட அறிகுறிகள்" : "Detected Indicators",
-
         advice: tamil ? "பாதுகாப்பு ஆலோசனை" : "Safety Advice",
+
+        speak: tamil ? "🔊 முடிவைக் கேட்கவும்" : "🔊 Read Result",
+        stop: tamil ? "⏹ குரலை நிறுத்தவும்" : "⏹ Stop Voice",
 
         status: {
             "HIGH RISK": tamil ? "அதிக ஆபத்து" : "HIGH RISK",
@@ -1033,19 +1033,14 @@ function displayMessageAnalysis(analysis, language = "en") {
         reasons: {
             "Urgent or threatening language detected":
                 "அவசரமான அல்லது மிரட்டும் வார்த்தைகள் கண்டறியப்பட்டன",
-
             "Sensitive information request detected":
                 "ரகசிய தகவல்களைக் கேட்கும் கோரிக்கை கண்டறியப்பட்டது",
-
             "Unexpected reward or cashback offer detected":
                 "எதிர்பாராத பரிசு அல்லது கேஷ்பேக் சலுகை கண்டறியப்பட்டது",
-
             "Message contains a link that needs verification":
                 "சரிபார்க்க வேண்டிய இணைய இணைப்பு உள்ளது",
-
             "Unusual website domain detected":
                 "சந்தேகத்திற்குரிய இணையதள முகவரி கண்டறியப்பட்டது",
-
             "No known suspicious message indicators detected":
                 "அறியப்பட்ட சந்தேகத்திற்குரிய அறிகுறிகள் எதுவும் இல்லை"
         },
@@ -1053,10 +1048,8 @@ function displayMessageAnalysis(analysis, language = "en") {
         advice: {
             "HIGH RISK":
                 "இணைப்புகளைத் திறக்க வேண்டாம். OTP, UPI PIN அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம். அதிகாரப்பூர்வ வங்கி செயலியில் சரிபார்க்கவும்.",
-
             "SUSPICIOUS":
                 "கவனமாக இருங்கள். செயல்படுவதற்கு முன் அனுப்புநரையும் செய்தியையும் சரிபார்க்கவும்.",
-
             "LOW RISK":
                 "அறியப்பட்ட மோசடி அறிகுறிகள் எதுவும் கண்டறியப்படவில்லை. இருப்பினும் எதிர்பாராத பணக் கோரிக்கைகளைச் சரிபார்க்கவும்."
         }
@@ -1083,7 +1076,6 @@ function displayMessageAnalysis(analysis, language = "en") {
 
     messageResult.innerHTML = `
         <h3>${translations.title}</h3>
-
         <h2>${safeText(status)}</h2>
 
         <p>
@@ -1092,13 +1084,48 @@ function displayMessageAnalysis(analysis, language = "en") {
         </p>
 
         <h4>${translations.indicators}</h4>
-
         <ul>${reasons}</ul>
 
         <h4>${translations.advice}</h4>
-
         <p>${safeText(advice)}</p>
+
+        <button type="button" id="readResultBtn">
+            ${translations.speak}
+        </button>
+
+        <button type="button" id="stopVoiceBtn">
+            ${translations.stop}
+        </button>
     `;
+
+    document.getElementById("readResultBtn").onclick = function () {
+
+        if (!("speechSynthesis" in window)) {
+            alert("Voice output is not supported in this browser.");
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const spokenReasons = analysis.reasons.map(reason =>
+            tamil ? (translations.reasons[reason] || reason) : reason
+        ).join(". ");
+
+        const speechText = tamil
+            ? `செய்தி ஆய்வு முடிவு. ${status}. ஆபத்து மதிப்பெண் ${analysis.risk_score} out of 100. கண்டறியப்பட்ட அறிகுறிகள். ${spokenReasons}. பாதுகாப்பு ஆலோசனை. ${advice}`
+            : `Message analysis result. ${status}. Risk score ${analysis.risk_score} out of 100. Detected indicators. ${spokenReasons}. Safety advice. ${advice}`;
+
+        const utterance = new SpeechSynthesisUtterance(speechText);
+
+        utterance.lang = tamil ? "ta-IN" : "en-IN";
+        utterance.rate = 0.9;
+
+        window.speechSynthesis.speak(utterance);
+    };
+
+    document.getElementById("stopVoiceBtn").onclick = function () {
+        window.speechSynthesis.cancel();
+    };
 }
 
 // =====================================
@@ -1183,5 +1210,68 @@ if (messageScanBtn) {
         }
 
     });
+
+}
+// =====================================
+// VOICE INPUT FOR MESSAGE SCANNER
+// =====================================
+
+const voiceInputBtn = document.getElementById("voiceInputBtn");
+const voiceMessageInput = document.getElementById("messageInput");
+const voiceStatus = document.getElementById("voiceStatus");
+const voiceLanguage = document.getElementById("voiceLanguage");
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (voiceInputBtn && SpeechRecognition) {
+
+    const recognition = new SpeechRecognition();
+
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    voiceInputBtn.addEventListener("click", function () {
+
+        recognition.lang = voiceLanguage.value;
+
+        voiceStatus.textContent = "Listening... Speak now.";
+        voiceInputBtn.disabled = true;
+
+        try {
+            recognition.start();
+        } catch (error) {
+            voiceStatus.textContent = "Please try clicking again.";
+            voiceInputBtn.disabled = false;
+        }
+
+    });
+
+    recognition.onresult = function (event) {
+
+        const spokenText = event.results[0][0].transcript;
+
+        voiceMessageInput.value = spokenText;
+
+        voiceStatus.textContent = "Voice converted to text successfully!";
+
+    };
+
+    recognition.onerror = function (event) {
+
+        voiceStatus.textContent = "Microphone error: " + event.error;
+
+    };
+
+    recognition.onend = function () {
+
+        voiceInputBtn.disabled = false;
+
+    };
+
+} else if (voiceInputBtn) {
+
+    voiceStatus.textContent =
+        "Voice recognition is not supported. Please use Google Chrome.";
 
 }
