@@ -68,32 +68,25 @@ For message scanning, users can enter or speak a message. The system analyzes su
 📸 Project Screenshots
 
 1. Home Page
-
-"Home Page" (screenshots/01-home-page.png)
+![Home Page](screenshots/01-home-page.png)
 
 2. Message Scam Scanner
-
-"Message Scanner" (screenshots/02-message-scanner.png)
+![Message Scanner](screenshots/02-message-scanner.png)
 
 3. Security Dashboard
-
-"Dashboard" (screenshots/03-dashboard.png)
+![Dashboard](screenshots/03-dashboard.png)
 
 4. QR Code Scanner
-
-"QR Scanner" (screenshots/04-qr-scanner.png)
+![QR Scanner](screenshots/04-qr-scanner.png)
 
 5. QR Scan History
+![QR History](screenshots/05-qr-history.png)
 
-"QR History" (screenshots/05-qr-history.png)
-
-6. Scan PDF / Report
-
-"Scan PDF" (screenshots/06-scan-pdf.png)
+6. Scan PDF
+![Scan PDF](screenshots/06-scan-pdf.png)
 
 7. Emergency Fraud Assistance
-
-"Emergency Helpline" (screenshots/07-emergency-helpline.png)
+![Emergency Helpline](screenshots/07-emergency-helpline.png)
 
 🚀 Live Demo
 
