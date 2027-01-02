@@ -47,8 +47,6 @@ pyzbar| QR code decoding
 Docker| Deployment configuration
 Render| Cloud hosting
 
-📂 Project Folder Structure
-
 UPI-Shield-AI/
 │
 ├── backend/
