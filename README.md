@@ -47,6 +47,8 @@ pyzbar| QR code decoding
 Docker| Deployment configuration
 Render| Cloud hosting
 
+```text
+project structure:
 UPI-Shield-AI/
 │
 ├── backend/
@@ -78,6 +80,7 @@ UPI-Shield-AI/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
 Folder Description
 
